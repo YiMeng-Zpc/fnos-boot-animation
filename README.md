@@ -149,6 +149,20 @@ cp <file>.bak-sound <file>
 cp /usr/trim/share/.restore/www.zip.bak-sound /usr/trim/share/.restore/www.zip
 ```
 
+> ⚠ `/usr/trim/www` 下那 3 份 `.bak-sound` 是从 `www.zip.bak-sound` 里解出来的原始版本
+> （www 目录被自动还原时会连带清掉同目录的备份文件）。若它们也丢了，重新执行：
+>
+> ```bash
+> cd /tmp && /usr/trim/bin/7zz x /usr/trim/share/.restore/www.zip.bak-sound \
+>   index.html access-code/index.html modules/trim_sharelink/index.html -y
+> install -m 644 /tmp/index.html /usr/trim/www/index.html.bak-sound
+> install -m 644 /tmp/access-code/index.html /usr/trim/www/access-code/index.html.bak-sound
+> install -m 644 /tmp/modules/trim_sharelink/index.html \
+>   /usr/trim/www/modules/trim_sharelink/index.html.bak-sound
+> ```
+>
+> 回滚后同样要**重新回填 `www`**（www 会被自动还原源覆盖）。
+
 ---
 
 ## 六、注意事项
